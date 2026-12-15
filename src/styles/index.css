@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #08090b;
+  --color-gunmetal: #15191b;
+  --color-metallic: #292f31;
+  --color-silver: #a6aaa8;
+  --color-doom-green: #426b50;
+  --color-emerald: #83b58a;
+  --color-crimson: #8e2028;
+  --color-ivory: #e8e5dc;
+}
+
+@layer base {
+  html {
+    background-color: #08090b;
+    color: #e8e5dc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #08090b;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #83b58a;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural blueprint grid */
+.bg-armor-grid {
+  background-image:
+    linear-gradient(to right, rgba(166, 170, 168, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(166, 170, 168, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.bg-ivory-grid {
+  background-image:
+    linear-gradient(to right, rgba(8, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #292f31;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #426b50;
+}

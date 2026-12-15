@@ -1,0 +1,7 @@
+/node_modules
+/dist
+/MAIN FOLIO
+/LOGOS
+/.git
+/.vercel
+*.log
