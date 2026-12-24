@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 
@@ -24,6 +25,7 @@ function loadCachedGLTF(url: string): Promise<GLTF> {
   let cached = gltfPromiseCache.get(url);
   if (!cached) {
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
     cached = loader.loadAsync(url);
     gltfPromiseCache.set(url, cached);
   }
@@ -89,7 +91,7 @@ export function Doom3DScene({
 
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 500;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
@@ -211,17 +213,29 @@ export function Doom3DScene({
     let manualYaw = 0;
     let circularLogoAngle = 0;
 
-    // Global viewport-normalized cursor tracking so Dr. Doom smoothly follows cursor everywhere
+    let containerLeft = 0;
+    let containerDocTop = 0;
+    let containerW = width;
+    let containerH = height;
+
+    const measureContainer = () => {
+      const r = container.getBoundingClientRect();
+      containerLeft = r.left;
+      containerDocTop = r.top + window.scrollY;
+      containerW = r.width || container.clientWidth || 600;
+      containerH = r.height || container.clientHeight || 500;
+    };
+    measureContainer();
+
+    // Global viewport-normalized cursor tracking using ResizeObserver/scrollY (zero forced reflow)
     const onPointerMove = (e: MouseEvent) => {
       if (variant === 'hero-stage') {
         pointerX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
         pointerY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-      } else {
-        const rect = container.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          pointerX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
-          pointerY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
-        }
+      } else if (containerW > 0 && containerH > 0) {
+        const viewportTop = containerDocTop - window.scrollY;
+        pointerX = Math.max(-1, Math.min(1, ((e.clientX - containerLeft) / containerW - 0.5) * 2));
+        pointerY = Math.max(-1, Math.min(1, ((e.clientY - viewportTop) / containerH - 0.5) * 2));
       }
       if (isDragging) {
         manualYaw += (e.clientX - dragStartX) * 0.01;
@@ -244,12 +258,13 @@ export function Doom3DScene({
 
     const onResize = () => {
       if (!container || !renderer) return;
-      const w = container.clientWidth || 600;
-      const h = container.clientHeight || 500;
-      camera.aspect = w / h;
+      measureContainer();
+      camera.aspect = containerW / Math.max(containerH, 1);
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(containerW, containerH);
     };
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(container);
     window.addEventListener('resize', onResize, { passive: true });
 
     let elapsed = 0;
@@ -263,12 +278,13 @@ export function Doom3DScene({
         elapsed += dt;
       }
 
-      const rect = container.getBoundingClientRect();
-      const total = Math.max(window.innerHeight + rect.height, 1);
-      const scrollRatio = Math.min(
-        Math.max((window.innerHeight - rect.top) / total, 0),
-        1
-      );
+      const vh = window.innerHeight || 1;
+      const viewportTop = containerDocTop - window.scrollY;
+      const total = Math.max(vh + containerH, 1);
+      const scrollRatio =
+        variant === 'statue'
+          ? Math.min(Math.max((vh - viewportTop) / total, 0), 1)
+          : 0;
 
       let extraSpin = 0;
       if (spinPulseRef.current > 0.001) {
@@ -328,7 +344,34 @@ export function Doom3DScene({
       renderer?.render(scene, camera);
     };
 
-    renderer.setAnimationLoop(renderFrame);
+    let isVisible = true;
+    const syncLoopState = () => {
+      if (!renderer || disposed) return;
+      if (isVisible && !document.hidden) {
+        lastTime = performance.now();
+        renderer.setAnimationLoop(renderFrame);
+      } else {
+        renderer.setAnimationLoop(null);
+      }
+    };
+
+    const visObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (entry.boundingClientRect.height > 0) {
+          containerLeft = entry.boundingClientRect.left;
+          containerDocTop = entry.boundingClientRect.top + window.scrollY;
+          containerW = entry.boundingClientRect.width;
+          containerH = entry.boundingClientRect.height;
+        }
+        syncLoopState();
+      },
+      { threshold: 0.01 }
+    );
+    visObserver.observe(container);
+    document.addEventListener('visibilitychange', syncLoopState);
+
+    syncLoopState();
 
     return () => {
       disposed = true;
@@ -336,6 +379,9 @@ export function Doom3DScene({
       container.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('mouseup', onPointerUp);
       window.removeEventListener('resize', onResize);
+      resizeObserver.disconnect();
+      visObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncLoopState);
       renderer?.setAnimationLoop(null);
       disposables.forEach((d) => d.dispose());
       renderer?.dispose();

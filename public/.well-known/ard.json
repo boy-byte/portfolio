@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:rishikesh-portfolio-lac.vercel.app:resource:portfolio",
+      "displayName": "Rishikesh — Creative Strategist & Video Editor Portfolio",
+      "type": "text/html",
+      "url": "https://rishikesh-portfolio-lac.vercel.app/"
+    },
+    {
+      "identifier": "urn:air:rishikesh-portfolio-lac.vercel.app:resource:llms-summary",
+      "displayName": "Rishikesh Portfolio LLM Reference (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://rishikesh-portfolio-lac.vercel.app/llms.txt"
+    },
+    {
+      "identifier": "urn:air:rishikesh-portfolio-lac.vercel.app:resource:sitemap",
+      "displayName": "Rishikesh Portfolio Sitemap",
+      "type": "application/xml",
+      "url": "https://rishikesh-portfolio-lac.vercel.app/sitemap.xml"
+    }
+  ]
+}

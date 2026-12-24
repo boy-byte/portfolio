@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight, Instagram, MessageCircle } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
-import { Doom3DScene } from '../components/Doom3DScene';
+import { PROFILE, getLogoSize } from '../data/portfolio';
+import { LazyDoom3D } from '../components/LazyDoom3D';
 
 interface HeroProps {
   onOpenCase: (caseId: string) => void;
@@ -12,17 +12,32 @@ type HookWord = 'creative' | 'content' | 'visual' | 'phrase' | null;
 export function Hero({ onOpenCase }: HeroProps) {
   const [activeTouch, setActiveTouch] = useState<HookWord>(null);
   const [hookLocked, setHookLocked] = useState(false);
+  const [stageArmed, setStageArmed] = useState(false);
 
   const doomAwakened = activeTouch !== null || hookLocked;
+  const [socialMitraW, socialMitraH] = getLogoSize(PROFILE.socialMitraLogoSrc);
 
   const handleToggleLock = () => {
-    setHookLocked((prev) => !prev);
+    setStageArmed(true);
+    setHookLocked((prev) => {
+      if (prev) setActiveTouch(null);
+      return !prev;
+    });
+  };
+
+  const handleRelease = () => {
+    setStageArmed(true);
+    setHookLocked(false);
+    setActiveTouch(null);
   };
 
   return (
     <section
       id="top"
       data-nav-theme="dark"
+      onPointerEnter={() => setStageArmed(true)}
+      onTouchStart={() => setStageArmed(true)}
+      onFocusCapture={() => setStageArmed(true)}
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(66,107,80,0.28),#08090B_68%)] pt-20 pb-12 text-[#E8E5DC]"
     >
       {/* Subtle Blueprint Grid */}
@@ -33,9 +48,10 @@ export function Hero({ onOpenCase }: HeroProps) {
 
       {/* Single 3D Model Hero Stage: Dr. Doom faces forward, lowers neatly below navbar & tracks cursor */}
       <div className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing">
-        <Doom3DScene
+        <LazyDoom3D
           variant="hero-stage"
           awakened={doomAwakened}
+          mountNow={stageArmed || doomAwakened}
         />
       </div>
 
@@ -137,7 +153,7 @@ export function Hero({ onOpenCase }: HeroProps) {
 
             <button
               type="button"
-              onClick={handleToggleLock}
+              onClick={() => (doomAwakened ? handleRelease() : handleToggleLock())}
               className="mt-3 inline-block cursor-pointer font-mono text-[10px] tracking-[0.08em] text-[#A6AAA8] uppercase transition-colors hover:text-[#83B58A]"
             >
               {doomAwakened
@@ -165,7 +181,7 @@ export function Hero({ onOpenCase }: HeroProps) {
             href={PROFILE.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#426B50] bg-[#15191B]/85 px-5 font-mono text-[11px] text-[#E8E5DC] backdrop-blur-md transition hover:bg-[#426B50]"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#426B50] bg-[#15191B]/95 px-5 font-mono text-[11px] text-[#E8E5DC] transition hover:bg-[#426B50] md:bg-[#15191B]/85 md:backdrop-blur-md"
           >
             <MessageCircle className="h-3.5 w-3.5 text-[#83B58A]" />
             WhatsApp {PROFILE.whatsappNumberDisplay}
@@ -175,7 +191,7 @@ export function Hero({ onOpenCase }: HeroProps) {
             href={PROFILE.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#292F31] bg-[#15191B]/85 px-4 font-mono text-[11px] text-[#A6AAA8] backdrop-blur-md transition hover:border-[#83B58A] hover:text-[#E8E5DC]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#292F31] bg-[#15191B]/95 px-4 font-mono text-[11px] text-[#A6AAA8] transition hover:border-[#83B58A] hover:text-[#E8E5DC] md:bg-[#15191B]/85 md:backdrop-blur-md"
           >
             <Instagram className="h-3.5 w-3.5 text-[#83B58A]" />
             {PROFILE.instagramHandle}
@@ -184,11 +200,14 @@ export function Hero({ onOpenCase }: HeroProps) {
           <button
             type="button"
             onClick={() => onOpenCase('social-mitra')}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#292F31] bg-[#15191B]/85 px-4 font-mono text-[11px] text-[#E8E5DC] backdrop-blur-md transition hover:border-[#83B58A]"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#292F31] bg-[#15191B]/95 px-4 font-mono text-[11px] text-[#E8E5DC] transition hover:border-[#83B58A] md:bg-[#15191B]/85 md:backdrop-blur-md"
           >
             <img
               src={PROFILE.socialMitraLogoSrc}
               alt="Social Mitra"
+              width={socialMitraW}
+              height={socialMitraH}
+              decoding="async"
               className="h-4 w-4 rounded-sm bg-[#E8E5DC] object-contain p-0.5"
             />
             Social Mitra Head

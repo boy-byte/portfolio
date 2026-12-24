@@ -96,8 +96,8 @@ export const PROFILE = {
     'https://wa.me/916305849665?text=Hi%20Rishikesh%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect.',
   instagramHandle: '@rish1kesh',
   instagramUrl: 'https://www.instagram.com/rish1kesh/',
-  portraitSrc: '/assets/profile/rishi-portrait.png',
-  socialMitraLogoSrc: '/assets/logos/social-mitra.png',
+  portraitSrc: '/assets/profile/rishi-portrait.webp',
+  socialMitraLogoSrc: '/assets/logos/social-mitra.webp',
   education: {
     institution: 'GITAM University, Visakhapatnam',
     degree: 'B.Tech in Computer Science and Engineering',
@@ -140,7 +140,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Established continuous multi-format video production across reels and app campaigns. Specific view/conversion numbers are intentionally omitted pending documented analytics export.',
     outcomeDocumented: false,
     tools: ['Adobe After Effects', 'CapCut', 'Adobe Podcast'],
-    logoSrc: '/assets/logos/marquee-04.png',
+    logoSrc: '/assets/logos/marquee-04.webp',
     logoDarkBg: true,
     videos: [
       {
@@ -150,7 +150,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:32',
         format: '9:16 · Campus Content',
         videoSrc: '/assets/projects/gitamites-exams-reel.mp4',
-        posterSrc: '/assets/posters/gitamites-exams-reel.jpg',
+        posterSrc: '/assets/posters/gitamites-exams-reel.webp',
         caption: '3D camera-tracked typography integrated into live classroom footage.',
       },
       {
@@ -160,7 +160,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:21',
         format: '9:16 · UI Motion',
         videoSrc: '/assets/projects/chitti-app-motion.mp4',
-        posterSrc: '/assets/posters/chitti-app-motion.jpg',
+        posterSrc: '/assets/posters/chitti-app-motion.webp',
         caption: 'Screen motion showcase built to communicate mobile product flows.',
       },
       {
@@ -170,7 +170,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:23',
         format: '16:9 · Brand Feature',
         videoSrc: '/assets/projects/score-chitti-campus.mp4',
-        posterSrc: '/assets/posters/score-chitti-campus.jpg',
+        posterSrc: '/assets/posters/score-chitti-campus.webp',
         caption: 'Widescreen stylized opener with curved display titles.',
       },
     ],
@@ -205,7 +205,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:40',
         format: '9:16 · Demo Edit',
         videoSrc: '/assets/projects/score-app-collage.mp4',
-        posterSrc: '/assets/posters/score-app-collage.jpg',
+        posterSrc: '/assets/posters/score-app-collage.webp',
         caption: 'Independent mixed-media paper-cutout demo edit (not affiliated with Score With Chitti).',
       },
     ],
@@ -234,7 +234,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Initiative and digital platform are currently under active development; adoption metrics are not overstated or claimed prior to full rollout.',
     outcomeDocumented: false,
     tools: ['Adobe After Effects', 'Figma', 'Canva', 'HTML/CSS/JS'],
-    logoSrc: '/assets/logos/social-mitra.png',
+    logoSrc: '/assets/logos/social-mitra.webp',
     logoDarkBg: false,
     videos: [],
   },
@@ -270,7 +270,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:40',
         format: '16:9 · Event Highlight',
         videoSrc: '/assets/projects/gusac-carnival.mp4',
-        posterSrc: '/assets/posters/gusac-carnival.jpg',
+        posterSrc: '/assets/posters/gusac-carnival.webp',
         caption: 'Rhythmic campus event recap with warm grading and live sound transition.',
       },
     ],
@@ -299,7 +299,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Gained practical web product and frontend workflow experience bridging creative clarity with technical execution. Internal CRM code and client screens remain private.',
     outcomeDocumented: false,
     tools: ['HTML', 'CSS', 'JavaScript', 'Figma'],
-    logoSrc: '/assets/logos/marquee-07.png',
+    logoSrc: '/assets/logos/marquee-07.webp',
     logoDarkBg: true,
     videos: [],
   },
@@ -327,7 +327,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Delivered platform-ready brand reels across documentary and educational short-form formats.',
     outcomeDocumented: false,
     tools: ['Adobe Premiere Pro', 'Adobe After Effects', 'CapCut', 'Adobe Podcast'],
-    logoSrc: '/assets/logos/marquee-02.png',
+    logoSrc: '/assets/logos/marquee-02.webp',
     logoDarkBg: false,
     videos: [
       {
@@ -337,7 +337,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '01:15',
         format: '9:16 · Brand Storytelling',
         videoSrc: '/assets/projects/foodex-founder-story.mp4',
-        posterSrc: '/assets/posters/foodex-founder-story.jpg',
+        posterSrc: '/assets/posters/foodex-founder-story.webp',
         caption: 'In-store founder narrative styled in monochrome with clean dialogue polish.',
       },
       {
@@ -347,7 +347,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:35',
         format: '9:16 · Social Reel',
         videoSrc: '/assets/projects/avani-organics-faq.mp4',
-        posterSrc: '/assets/posters/avani-organics-faq.jpg',
+        posterSrc: '/assets/posters/avani-organics-faq.webp',
         caption: 'Creator-led organic product reel with layered hook typography.',
       },
       {
@@ -357,7 +357,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:31',
         format: '9:16 · Motion & Storytelling',
         videoSrc: '/assets/projects/avani-organics-motion.mp4',
-        posterSrc: '/assets/posters/avani-organics-motion.jpg',
+        posterSrc: '/assets/posters/avani-organics-motion.webp',
         caption: 'Visual callouts paired with on-location market footage.',
       },
     ],
@@ -386,7 +386,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Delivered vertical promotional edits ready for brand social channels.',
     outcomeDocumented: false,
     tools: ['Adobe After Effects', 'Adobe Premiere Pro', 'CapCut', 'Adobe Podcast'],
-    logoSrc: '/assets/logos/marquee-01.png',
+    logoSrc: '/assets/logos/marquee-01.webp',
     logoDarkBg: true,
     videos: [
       {
@@ -396,7 +396,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:39',
         format: '9:16 · Promotional Reel',
         videoSrc: '/assets/projects/fastzo-brand-reel.mp4',
-        posterSrc: '/assets/posters/fastzo-brand-reel.jpg',
+        posterSrc: '/assets/posters/fastzo-brand-reel.webp',
         caption: 'Masked kinetic titles tracked behind moving presenter.',
       },
       {
@@ -406,7 +406,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:35',
         format: '9:16 · Brand Promo',
         videoSrc: '/assets/projects/jack-frost-promo.mp4',
-        posterSrc: '/assets/posters/jack-frost-promo.jpg',
+        posterSrc: '/assets/posters/jack-frost-promo.webp',
         caption: 'Warm-graded walk-and-talk brand reel.',
       },
       {
@@ -416,7 +416,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:34',
         format: '9:16 · Storefront Reel',
         videoSrc: '/assets/projects/biking-store-vizag.mp4',
-        posterSrc: '/assets/posters/biking-store-vizag.jpg',
+        posterSrc: '/assets/posters/biking-store-vizag.webp',
         caption: 'Tightly paced presenter reel with audio cleanup.',
       },
     ],
@@ -446,7 +446,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Expanded production range across agency turnarounds and motion-led storytelling.',
     outcomeDocumented: false,
     tools: ['Adobe After Effects', 'Adobe Premiere Pro', 'CapCut'],
-    logoSrc: '/assets/logos/marquee-08.png',
+    logoSrc: '/assets/logos/marquee-08.webp',
     logoDarkBg: true,
     videos: [
       {
@@ -456,7 +456,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:33',
         format: '9:16 · Editorial Reel',
         videoSrc: '/assets/projects/studio-perfectionism-reel.mp4',
-        posterSrc: '/assets/posters/studio-perfectionism-reel.jpg',
+        posterSrc: '/assets/posters/studio-perfectionism-reel.webp',
         caption: 'Clean white-cyc studio reel with editorial typography and tight pacing.',
       },
       {
@@ -466,7 +466,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:10',
         format: '16:9 · Motion Graphics',
         videoSrc: '/assets/projects/saas-kinetic-promo.mp4',
-        posterSrc: '/assets/posters/saas-kinetic-promo.jpg',
+        posterSrc: '/assets/posters/saas-kinetic-promo.webp',
         caption: 'Layered UI motion pills and smooth easing study.',
       },
       {
@@ -476,7 +476,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:07',
         format: '9:16 · Motion Hook',
         videoSrc: '/assets/projects/why-us-media-motion.mp4',
-        posterSrc: '/assets/posters/why-us-media-motion.jpg',
+        posterSrc: '/assets/posters/why-us-media-motion.webp',
         caption: 'Atmospheric 3D chess opening visual for agency short-form.',
       },
       {
@@ -486,7 +486,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:40',
         format: '9:16 · Cinematic Edit',
         videoSrc: '/assets/projects/treksome-river-film.mp4',
-        posterSrc: '/assets/posters/treksome-river-film.jpg',
+        posterSrc: '/assets/posters/treksome-river-film.webp',
         caption: 'Music-driven outdoor travel reel with title compositing.',
       },
       {
@@ -496,7 +496,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         duration: '00:19',
         format: '9:16 · Retention Edit',
         videoSrc: '/assets/projects/talking-head-captions.mp4',
-        posterSrc: '/assets/posters/talking-head-captions.jpg',
+        posterSrc: '/assets/posters/talking-head-captions.webp',
         caption: 'Emphasis caption animation and vocal presence polish.',
       },
     ],
@@ -533,7 +533,7 @@ export const EXPERIENCE_TIMELINE: ExperienceEntry[] = [
     skillsDemonstrated: ['Short-Form Strategy', 'Motion Graphics', 'Audio & Pacing'],
     evidenceLabel: '3 Playable Video Deliverables',
     relatedCaseId: 'score-with-chitti',
-    logoSrc: '/assets/logos/marquee-04.png',
+    logoSrc: '/assets/logos/marquee-04.webp',
     logoDarkBg: true,
   },
   {
@@ -549,7 +549,7 @@ export const EXPERIENCE_TIMELINE: ExperienceEntry[] = [
     skillsDemonstrated: ['Community Building', 'Brand Visuals', 'Product Thinking'],
     evidenceLabel: 'Social Mitra Initiative',
     relatedCaseId: 'social-mitra',
-    logoSrc: '/assets/logos/social-mitra.png',
+    logoSrc: '/assets/logos/social-mitra.webp',
     logoDarkBg: false,
   },
   {
@@ -565,7 +565,7 @@ export const EXPERIENCE_TIMELINE: ExperienceEntry[] = [
     skillsDemonstrated: ['Frontend Interfaces', 'CRM Workflows', 'HTML / CSS / JS'],
     evidenceLabel: 'WebbHeads CRM Case Study',
     relatedCaseId: 'webbheads-crm',
-    logoSrc: '/assets/logos/marquee-07.png',
+    logoSrc: '/assets/logos/marquee-07.webp',
     logoDarkBg: true,
   },
   {
@@ -580,7 +580,7 @@ export const EXPERIENCE_TIMELINE: ExperienceEntry[] = [
     skillsDemonstrated: ['Motion Hooks', 'Client Turnaround', 'Short-Form Editing'],
     evidenceLabel: 'WhyUsMedia 3D Hook',
     relatedCaseId: 'whyusmedia-motion-craft',
-    logoSrc: '/assets/logos/marquee-08.png',
+    logoSrc: '/assets/logos/marquee-08.webp',
     logoDarkBg: true,
   },
   {
@@ -611,15 +611,15 @@ export const EXPERIENCE_TIMELINE: ExperienceEntry[] = [
 ];
 
 export const CLIENT_EXPOSURE: ClientCollaboration[] = [
-  { name: 'Avani Organics', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-03.png', logoDarkBg: false },
-  { name: 'Foodex', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-02.png', logoDarkBg: false },
-  { name: 'Fastzo', relationship: 'Freelance Engagement', logoSrc: '/assets/logos/marquee-01.png', logoDarkBg: true },
-  { name: 'Jackfroast', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-06.png', logoDarkBg: false },
-  { name: 'WebbHeads', relationship: 'Internship', logoSrc: '/assets/logos/marquee-07.png', logoDarkBg: true },
-  { name: 'WhyUsMedia', relationship: 'Agency / Media Collaboration', logoSrc: '/assets/logos/marquee-08.png', logoDarkBg: true },
-  { name: 'Score With Chitti', relationship: 'Leadership Role', logoSrc: '/assets/logos/marquee-04.png', logoDarkBg: true },
-  { name: 'Rioney Entertainments', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-05.png', logoDarkBg: false },
-  { name: 'Creative Visuals Marketing Agency', relationship: 'Agency / Media Collaboration', logoSrc: '/assets/logos/marquee-09.png', logoDarkBg: true },
+  { name: 'Avani Organics', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-03.webp', logoDarkBg: false },
+  { name: 'Foodex', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-02.webp', logoDarkBg: false },
+  { name: 'Fastzo', relationship: 'Freelance Engagement', logoSrc: '/assets/logos/marquee-01.webp', logoDarkBg: true },
+  { name: 'Jackfroast', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-06.webp', logoDarkBg: false },
+  { name: 'WebbHeads', relationship: 'Internship', logoSrc: '/assets/logos/marquee-07.webp', logoDarkBg: true },
+  { name: 'WhyUsMedia', relationship: 'Agency / Media Collaboration', logoSrc: '/assets/logos/marquee-08.webp', logoDarkBg: true },
+  { name: 'Score With Chitti', relationship: 'Leadership Role', logoSrc: '/assets/logos/marquee-04.webp', logoDarkBg: true },
+  { name: 'Rioney Entertainments', relationship: 'Client Project', logoSrc: '/assets/logos/marquee-05.webp', logoDarkBg: false },
+  { name: 'Creative Visuals Marketing Agency', relationship: 'Agency / Media Collaboration', logoSrc: '/assets/logos/marquee-09.webp', logoDarkBg: true },
   { name: 'My Longevity Guide', relationship: 'Freelance Engagement' },
   { name: 'The Biking Store Vizag', relationship: 'Client Project' },
   { name: 'Anantha Poolla Foundation', relationship: 'Freelance Engagement' },
@@ -700,7 +700,7 @@ export const LEADERSHIP_INITIATIVES: LeadershipInitiative[] = [
       'Building community brand recognition around the Social Mitra identity.',
       'Structuring website & digital platform workflows (in active development).',
     ],
-    logoSrc: '/assets/logos/social-mitra.png',
+    logoSrc: '/assets/logos/social-mitra.webp',
     logoDarkBg: false,
     relatedCaseId: 'social-mitra',
   },
@@ -730,7 +730,7 @@ export const LEADERSHIP_INITIATIVES: LeadershipInitiative[] = [
       'Delivered recurring reels, collage explainers, and motion UI showcases.',
       'Aligned video output with ongoing social operations and marketing campaigns.',
     ],
-    logoSrc: '/assets/logos/marquee-04.png',
+    logoSrc: '/assets/logos/marquee-04.webp',
     logoDarkBg: true,
     relatedCaseId: 'score-with-chitti',
   },
@@ -748,3 +748,33 @@ export const LEADERSHIP_INITIATIVES: LeadershipInitiative[] = [
     ],
   },
 ];
+
+export const LOGO_DIMENSIONS: Record<string, readonly [number, number]> = {
+  '/assets/logos/marquee-01.webp': [280, 80],
+  '/assets/logos/marquee-02.webp': [280, 218],
+  '/assets/logos/marquee-03.webp': [280, 102],
+  '/assets/logos/marquee-04.webp': [280, 134],
+  '/assets/logos/marquee-05.webp': [280, 316],
+  '/assets/logos/marquee-06.webp': [280, 264],
+  '/assets/logos/marquee-07.webp': [259, 238],
+  '/assets/logos/marquee-08.webp': [280, 270],
+  '/assets/logos/marquee-09.webp': [280, 184],
+  '/assets/logos/social-mitra.webp': [96, 92],
+};
+
+export function getLogoSize(src?: string): readonly [number, number] {
+  return (src ? LOGO_DIMENSIONS[src] : undefined) ?? [280, 180];
+}
+
+export function getPosterThumbSrc(posterSrc: string): string {
+  return posterSrc.replace(/\.webp$/, '-sm.webp');
+}
+
+export function getPosterSize(
+  aspect: 'landscape' | 'portrait',
+  _posterSrc: string,
+  thumb = false
+): readonly [number, number] {
+  if (aspect === 'landscape') return thumb ? [280, 158] : [800, 450];
+  return thumb ? [220, 392] : [540, 960];
+}

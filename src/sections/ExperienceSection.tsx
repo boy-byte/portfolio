@@ -4,8 +4,9 @@ import {
   CASE_STUDIES,
   CLIENT_EXPOSURE,
   EXPERIENCE_TIMELINE,
+  getLogoSize,
 } from '../data/portfolio';
-import { Doom3DScene } from '../components/Doom3DScene';
+import { LazyDoom3D } from '../components/LazyDoom3D';
 
 interface ExperienceSectionProps {
   onOpenCaseById: (caseId: string) => void;
@@ -18,7 +19,7 @@ export function ExperienceSection({ onOpenCaseById }: ExperienceSectionProps) {
     <section
       id="experience"
       data-nav-theme="dark"
-      className="bg-armor-grid relative overflow-x-clip border-t border-[#426B50]/35 bg-[#111514] py-20 text-[#E8E5DC] sm:py-24"
+      className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#426B50]/35 bg-[#111514] py-20 text-[#E8E5DC] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
         {/* Chronological Experience */}
@@ -43,7 +44,7 @@ export function ExperienceSection({ onOpenCaseById }: ExperienceSectionProps) {
               className="mt-6 h-[340px] w-full cursor-grab active:cursor-grabbing sm:h-[380px]"
               title="Drag or tap to turn Dr. Doom Statue"
             >
-              <Doom3DScene
+              <LazyDoom3D
                 variant="statue"
                 interactiveSpinTick={statueSpinTick}
               />
@@ -71,20 +72,26 @@ export function ExperienceSection({ onOpenCaseById }: ExperienceSectionProps) {
 
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-center gap-3.5">
-                        {entry.logoSrc && (
-                          <div
-                            className={`flex h-11 w-14 shrink-0 items-center justify-center rounded-lg p-1.5 ${
-                              entry.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
-                            }`}
-                          >
-                            <img
-                              src={entry.logoSrc}
-                              alt={entry.organization}
-                              loading="lazy"
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                        )}
+                        {entry.logoSrc && (() => {
+                          const [lw, lh] = getLogoSize(entry.logoSrc);
+                          return (
+                            <div
+                              className={`flex h-11 w-14 shrink-0 items-center justify-center rounded-lg p-1.5 ${
+                                entry.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
+                              }`}
+                            >
+                              <img
+                                src={entry.logoSrc}
+                                alt={entry.organization}
+                                width={lw}
+                                height={lh}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                          );
+                        })()}
                         <div>
                           <div className="flex flex-wrap items-center gap-2.5">
                             <h3
@@ -176,14 +183,20 @@ export function ExperienceSection({ onOpenCaseById }: ExperienceSectionProps) {
                       : 'bg-[#15191B]'
                   }`}
                 >
-                  {item.logoSrc ? (
-                    <img
-                      src={item.logoSrc}
-                      alt={item.name}
-                      loading="lazy"
-                      className="h-10 w-auto max-w-[140px] object-contain"
-                    />
-                  ) : (
+                  {item.logoSrc ? (() => {
+                    const [lw, lh] = getLogoSize(item.logoSrc);
+                    return (
+                      <img
+                        src={item.logoSrc}
+                        alt={item.name}
+                        width={lw}
+                        height={lh}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-10 w-auto max-w-[140px] object-contain"
+                      />
+                    );
+                  })() : (
                     <span
                       className="text-center text-sm font-semibold text-[#E8E5DC]"
                       style={{ fontFamily: 'var(--font-display)' }}

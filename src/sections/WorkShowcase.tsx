@@ -5,6 +5,9 @@ import {
   CASE_STUDIES,
   type CaseCategory,
   type CaseStudy,
+  getLogoSize,
+  getPosterSize,
+  getPosterThumbSrc,
 } from '../data/portfolio';
 import { VideoPreviewPlayer } from '../components/VideoPreviewPlayer';
 
@@ -25,7 +28,7 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
     <section
       id="work"
       data-nav-theme="dark"
-      className="bg-armor-grid relative overflow-x-clip border-t border-[#426B50]/35 bg-[#0B0F0D] py-20 text-[#E8E5DC] sm:py-24"
+      className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#426B50]/35 bg-[#0B0F0D] py-20 text-[#E8E5DC] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
         {/* Aligned 12-Column Header */}
@@ -39,7 +42,7 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Evidence across <span className="text-[#83B58A]">video</span>, strategy{' '}
-              <span className="text-[#8E2028]">&amp;</span> product.
+              <span className="text-[#D4646D]">&amp;</span> product.
             </h2>
           </div>
 
@@ -109,9 +112,9 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
                         onClick={() => onOpenCase(study, filtered)}
                         onMouseEnter={() => setHoveredVideoId(primaryVideo.id)}
                         onMouseLeave={() => setHoveredVideoId(null)}
-                        aria-label={`Watch ${primaryVideo.title}`}
                         className="group relative block w-full overflow-hidden rounded-xl border border-[#292F31] bg-[#08090B] text-left transition hover:border-[#83B58A]/55 focus-visible:outline-none"
                       >
+                        <span className="sr-only">Watch </span>
                         <div
                           className={`relative w-full overflow-hidden bg-[#08090B] ${
                             primaryVideo.aspect === 'landscape'
@@ -123,6 +126,7 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
                             src={primaryVideo.videoSrc}
                             poster={primaryVideo.posterSrc}
                             alt={primaryVideo.title}
+                            aspect={primaryVideo.aspect}
                             active={hoveredVideoId === primaryVideo.id}
                           />
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090B]/95 via-[#08090B]/18 to-transparent" />
@@ -158,51 +162,63 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
 
                       {extraVideos.length > 0 && (
                         <div className="grid grid-cols-3 gap-2.5">
-                          {extraVideos.map((vid) => (
-                            <button
-                              key={vid.id}
-                              type="button"
-                              onClick={() => onOpenCase(study, filtered)}
-                              className="group relative overflow-hidden rounded-lg border border-[#292F31] bg-[#08090B] text-left transition hover:border-[#83B58A]/50 focus-visible:outline-none"
-                            >
-                              <div className="relative aspect-[9/11] w-full overflow-hidden">
-                                <img
-                                  src={vid.posterSrc}
-                                  alt={vid.title}
-                                  loading="lazy"
-                                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#08090B] via-[#08090B]/30 to-transparent p-2.5">
-                                  <span className="font-mono text-[9px] text-[#83B58A]">
-                                    {vid.duration}
-                                  </span>
-                                  <span className="line-clamp-1 text-[11px] font-medium text-[#E8E5DC]">
-                                    {vid.title}
-                                  </span>
+                          {extraVideos.map((vid) => {
+                            const [tw, th] = getPosterSize(vid.aspect, vid.posterSrc, true);
+                            return (
+                              <button
+                                key={vid.id}
+                                type="button"
+                                onClick={() => onOpenCase(study, filtered)}
+                                className="group relative overflow-hidden rounded-lg border border-[#292F31] bg-[#08090B] text-left transition hover:border-[#83B58A]/50 focus-visible:outline-none"
+                              >
+                                <div className="relative aspect-[9/11] w-full overflow-hidden">
+                                  <img
+                                    src={getPosterThumbSrc(vid.posterSrc)}
+                                    alt={vid.title}
+                                    width={tw}
+                                    height={th}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#08090B] via-[#08090B]/30 to-transparent p-2.5">
+                                    <span className="font-mono text-[9px] text-[#83B58A]">
+                                      {vid.duration}
+                                    </span>
+                                    <span className="line-clamp-1 text-[11px] font-medium text-[#E8E5DC]">
+                                      {vid.title}
+                                    </span>
+                                  </div>
                                 </div>
-                              </div>
-                            </button>
-                          ))}
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
                   ) : (
                     <div className="flex h-full min-h-[300px] flex-col justify-between rounded-xl border border-[#292F31] bg-[#121714] p-6 text-[#E8E5DC] sm:p-7">
                       <div className="flex items-start justify-between gap-4">
-                        {study.logoSrc && (
-                          <div
-                            className={`flex h-16 w-24 items-center justify-center rounded-lg p-2.5 ${
-                              study.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
-                            }`}
-                          >
-                            <img
-                              src={study.logoSrc}
-                              alt={study.organization}
-                              loading="lazy"
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                        )}
+                        {study.logoSrc && (() => {
+                          const [lw, lh] = getLogoSize(study.logoSrc);
+                          return (
+                            <div
+                              className={`flex h-16 w-24 items-center justify-center rounded-lg p-2.5 ${
+                                study.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
+                              }`}
+                            >
+                              <img
+                                src={study.logoSrc}
+                                alt={study.organization}
+                                width={lw}
+                                height={lh}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                          );
+                        })()}
                         <span className="font-mono text-[10px] text-[#83B58A]">
                           {study.relationship} · {study.period}
                         </span>
@@ -246,20 +262,26 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
                         </span>
                       </div>
 
-                      {study.logoSrc && (
-                        <div
-                          className={`flex h-9 w-14 items-center justify-center rounded-lg border border-[#292F31] p-1.5 ${
-                            study.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
-                          }`}
-                        >
-                          <img
-                            src={study.logoSrc}
-                            alt={study.organization}
-                            loading="lazy"
-                            className="h-full w-full object-contain"
-                          />
-                        </div>
-                      )}
+                      {study.logoSrc && (() => {
+                        const [lw, lh] = getLogoSize(study.logoSrc);
+                        return (
+                          <div
+                            className={`flex h-9 w-14 items-center justify-center rounded-lg border border-[#292F31] p-1.5 ${
+                              study.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
+                            }`}
+                          >
+                            <img
+                              src={study.logoSrc}
+                              alt={study.organization}
+                              width={lw}
+                              height={lh}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     <h3
@@ -298,7 +320,7 @@ export function WorkShowcase({ onOpenCase }: WorkShowcaseProps) {
                         <dd className="inline">{study.execution}</dd>
                       </div>
                       <div>
-                        <dt className="inline font-mono text-[11px] font-medium text-[#8E2028] uppercase">
+                        <dt className="inline font-mono text-[11px] font-medium text-[#D4646D] uppercase">
                           Outcome:{' '}
                         </dt>
                         <dd className="inline">{study.outcome}</dd>

@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Play, X } from 'lucide-react';
-import { type CaseStudy } from '../data/portfolio';
+import {
+  type CaseStudy,
+  getLogoSize,
+  getPosterSize,
+  getPosterThumbSrc,
+} from '../data/portfolio';
 
 interface CaseStudyModalProps {
   caseStudy: CaseStudy | null;
@@ -44,7 +49,8 @@ export function CaseStudyModal({
   const activeVideo = caseStudy?.videos[videoIdx] ?? null;
 
   return (
-    <AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
       {caseStudy && (
         <motion.div
           key="case-modal-backdrop"
@@ -105,46 +111,59 @@ export function CaseStudyModal({
 
                     {caseStudy.videos.length > 1 && (
                       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                        {caseStudy.videos.map((v, i) => (
-                          <button
-                            key={v.id}
-                            type="button"
-                            onClick={() => setVideoIdx(i)}
-                            className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition ${
-                              i === videoIdx
-                                ? 'border-[#83B58A] bg-[#426B50]/25 text-[#E8E5DC]'
-                                : 'border-[#292F31] bg-[#15191B] text-[#A6AAA8] hover:border-[#426B50]'
-                            }`}
-                          >
-                            <img
-                              src={v.posterSrc}
-                              alt={v.title}
-                              className="h-8 w-8 shrink-0 rounded object-cover"
-                            />
-                            <span className="line-clamp-2 font-mono text-[10px] leading-tight">
-                              {v.title}
-                            </span>
-                          </button>
-                        ))}
+                        {caseStudy.videos.map((v, i) => {
+                          const [tw, th] = getPosterSize(v.aspect, v.posterSrc, true);
+                          return (
+                            <button
+                              key={v.id}
+                              type="button"
+                              onClick={() => setVideoIdx(i)}
+                              className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition ${
+                                i === videoIdx
+                                  ? 'border-[#83B58A] bg-[#426B50]/25 text-[#E8E5DC]'
+                                  : 'border-[#292F31] bg-[#15191B] text-[#A6AAA8] hover:border-[#426B50]'
+                              }`}
+                            >
+                              <img
+                                src={getPosterThumbSrc(v.posterSrc)}
+                                alt={v.title}
+                                width={tw}
+                                height={th}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-8 w-8 shrink-0 rounded object-cover"
+                              />
+                              <span className="line-clamp-2 font-mono text-[10px] leading-tight">
+                                {v.title}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
                 </>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#292F31] bg-[#15191B] p-8 text-center">
-                  {caseStudy.logoSrc && (
-                    <div
-                      className={`mb-5 flex h-24 w-36 items-center justify-center rounded-xl border border-[#A6AAA8]/20 p-3 ${
-                        caseStudy.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#E8E5DC]'
-                      }`}
-                    >
-                      <img
-                        src={caseStudy.logoSrc}
-                        alt={caseStudy.organization}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  )}
+                  {caseStudy.logoSrc && (() => {
+                    const [lw, lh] = getLogoSize(caseStudy.logoSrc);
+                    return (
+                      <div
+                        className={`mb-5 flex h-24 w-36 items-center justify-center rounded-xl border border-[#A6AAA8]/20 p-3 ${
+                          caseStudy.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#E8E5DC]'
+                        }`}
+                      >
+                        <img
+                          src={caseStudy.logoSrc}
+                          alt={caseStudy.organization}
+                          width={lw}
+                          height={lh}
+                          decoding="async"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    );
+                  })()}
                   <p className="font-mono text-xs tracking-[0.06em] text-[#83B58A] uppercase">
                     {caseStudy.relationship}
                   </p>
@@ -255,7 +274,7 @@ export function CaseStudyModal({
                   </div>
 
                   <div>
-                    <dt className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#8E2028] uppercase">
+                    <dt className="font-mono text-[10px] font-semibold tracking-[0.08em] text-[#D4646D] uppercase">
                       05 · Outcome / Status
                     </dt>
                     <dd className="mt-1 border-l-2 border-[#426B50] pl-3 text-xs leading-relaxed text-[#A6AAA8]">
@@ -305,5 +324,6 @@ export function CaseStudyModal({
         </motion.div>
       )}
     </AnimatePresence>
+    </MotionConfig>
   );
 }

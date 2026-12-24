@@ -13,8 +13,13 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { CASE_STUDIES, PROFILE } from '../data/portfolio';
-import { Doom3DScene } from '../components/Doom3DScene';
+import {
+  CASE_STUDIES,
+  PROFILE,
+  getLogoSize,
+  getPosterSize,
+} from '../data/portfolio';
+import { LazyDoom3D } from '../components/LazyDoom3D';
 
 const PROJECT_TYPES = [
   'Video Editing & Motion Graphics',
@@ -138,7 +143,7 @@ export function AboutAndContactSection({
         ref={aboutSectionRef}
         id="about"
         data-nav-theme="dark"
-        className="bg-armor-grid relative overflow-x-clip border-t border-[#426B50]/35 bg-[#0C100E] py-20 text-[#E8E5DC] sm:py-24"
+        className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#426B50]/35 bg-[#0C100E] py-20 text-[#E8E5DC] sm:py-24"
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -148,26 +153,43 @@ export function AboutAndContactSection({
                 <img
                   src={PROFILE.portraitSrc}
                   alt="Rishikesh — Creative Strategist and Video Editor"
+                  width={960}
+                  height={680}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/4.35] w-full object-cover object-top"
                 />
               </div>
 
-              {currentReel && (
-                <div className="flex items-center gap-2.5">
-                  <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-[#292F31] bg-[#15191B] p-1.5">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#08090B]">
-                      <video
-                        ref={reelVideoRef}
-                        key={currentReel.videoSrc}
-                        src={currentReel.videoSrc}
-                        poster={currentReel.posterSrc}
-                        muted={muted}
-                        loop
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover"
-                      />
+              {currentReel && (() => {
+                const [rw, rh] = getPosterSize(currentReel.aspect, currentReel.posterSrc);
+                return (
+                  <div className="flex items-center gap-2.5">
+                    <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-[#292F31] bg-[#15191B] p-1.5">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#08090B]">
+                        {inView ? (
+                          <video
+                            ref={reelVideoRef}
+                            key={currentReel.videoSrc}
+                            src={currentReel.videoSrc}
+                            poster={currentReel.posterSrc}
+                            muted={muted}
+                            loop
+                            playsInline
+                            preload="metadata"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <img
+                            src={currentReel.posterSrc}
+                            alt={currentReel.title}
+                            width={rw}
+                            height={rh}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        )}
                       <button
                         type="button"
                         onClick={() => setMuted((m) => !m)}
@@ -223,7 +245,8 @@ export function AboutAndContactSection({
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
-              )}
+                );
+              })()}
             </div>
 
             {/* Right Transferred Intro Summary + About Copy + Education */}
@@ -265,7 +288,7 @@ export function AboutAndContactSection({
                   </p>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] tracking-[0.06em] text-[#8E2028] uppercase">
+                  <span className="block font-mono text-[10px] tracking-[0.06em] text-[#D4646D] uppercase">
                     Focus
                   </span>
                   <p className="mt-1.5 text-xs leading-[1.6] text-[#A6AAA8]">
@@ -283,6 +306,10 @@ export function AboutAndContactSection({
                   <img
                     src={PROFILE.socialMitraLogoSrc}
                     alt="Social Mitra Student Community symbol"
+                    width={getLogoSize(PROFILE.socialMitraLogoSrc)[0]}
+                    height={getLogoSize(PROFILE.socialMitraLogoSrc)[1]}
+                    loading="lazy"
+                    decoding="async"
                     className="h-9 w-9 shrink-0 object-contain"
                   />
                   <div>
@@ -308,7 +335,7 @@ export function AboutAndContactSection({
       <section
         id="contact"
         data-nav-theme="dark"
-        className="bg-armor-grid relative overflow-x-clip border-t border-[#292F31] bg-[#121614] py-20 text-[#E8E5DC] sm:py-24"
+        className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#292F31] bg-[#121614] py-20 text-[#E8E5DC] sm:py-24"
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -322,7 +349,7 @@ export function AboutAndContactSection({
               >
                 Have a project that needs creative{' '}
                 <span className="text-[#83B58A]">thinking</span> &amp;{' '}
-                <span className="text-[#8E2028]">execution?</span>
+                <span className="text-[#D4646D]">execution?</span>
               </h2>
               <p className="mt-4 max-w-[44ch] text-sm leading-[1.65] text-[#A6AAA8] sm:text-base">
                 Available for creative, content, and digital marketing roles as well as select client engagements.
@@ -544,7 +571,7 @@ export function AboutAndContactSection({
       {/* DOOMSDAY 3D FOOTER STAGE (Borderless Portal + Geometric Doom Logo + Clean Directory) */}
       <footer
         data-nav-theme="dark"
-        className="bg-armor-grid relative overflow-hidden border-t border-[#426B50]/45 bg-[#08090B] pt-16 pb-12 text-[#E8E5DC] sm:pt-20"
+        className="bg-armor-grid cv-defer relative overflow-hidden border-t border-[#426B50]/45 bg-[#08090B] pt-16 pb-12 text-[#E8E5DC] sm:pt-20"
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -589,7 +616,7 @@ export function AboutAndContactSection({
                 className="h-64 w-full cursor-grab active:cursor-grabbing sm:h-72"
                 title="Drag or click to pulse Doom Portal & Logo"
               >
-                <Doom3DScene
+                <LazyDoom3D
                   variant="footer-portal"
                   interactiveSpinTick={footerSpinTick}
                 />

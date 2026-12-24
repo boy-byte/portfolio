@@ -11,8 +11,9 @@ import {
   CAPABILITIES,
   LEADERSHIP_INITIATIVES,
   PROFILE,
+  getLogoSize,
 } from '../data/portfolio';
-import { Doom3DScene } from '../components/Doom3DScene';
+import { LazyDoom3D } from '../components/LazyDoom3D';
 
 interface LeadershipAndCapabilitiesProps {
   onOpenCaseById: (caseId: string) => void;
@@ -44,7 +45,7 @@ export function LeadershipAndCapabilitiesSection({
       {/* SECTION E — LEADERSHIP & INITIATIVES (Dark Latverian Slate — reduced light cream area) */}
       <section
         data-nav-theme="dark"
-        className="bg-armor-grid relative overflow-x-clip border-t border-[#292F31] bg-[#0B0F0D] py-20 text-[#E8E5DC] sm:py-24"
+        className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#292F31] bg-[#0B0F0D] py-20 text-[#E8E5DC] sm:py-24"
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
           <div className="grid grid-cols-1 items-end gap-8 border-b border-[#292F31] pb-8 lg:grid-cols-12">
@@ -69,6 +70,10 @@ export function LeadershipAndCapabilitiesSection({
                 <img
                   src={PROFILE.socialMitraLogoSrc}
                   alt="Social Mitra Student Community"
+                  width={getLogoSize(PROFILE.socialMitraLogoSrc)[0]}
+                  height={getLogoSize(PROFILE.socialMitraLogoSrc)[1]}
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 w-8 rounded-md bg-[#D9D5C9] object-contain p-0.5"
                 />
                 <div className="leading-tight">
@@ -105,33 +110,39 @@ export function LeadershipAndCapabilitiesSection({
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        {init.logoSrc && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (isSocialMitra) {
-                                setSocialMitraRotated((prev) => !prev);
-                              } else if (init.relatedCaseId) {
-                                onOpenCaseById(init.relatedCaseId);
-                              }
-                            }}
-                            aria-label={`${init.name} insignia`}
-                            className={`flex h-12 w-14 shrink-0 items-center justify-center rounded-lg p-1.5 transition-transform duration-300 ${
-                              isSocialMitra && socialMitraRotated
-                                ? 'scale-105 rotate-6'
-                                : ''
-                            } ${
-                              init.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
-                            }`}
-                          >
-                            <img
-                              src={init.logoSrc}
-                              alt={init.name}
-                              loading="lazy"
-                              className="h-full w-full object-contain"
-                            />
-                          </button>
-                        )}
+                        {init.logoSrc && (() => {
+                          const [lw, lh] = getLogoSize(init.logoSrc);
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (isSocialMitra) {
+                                  setSocialMitraRotated((prev) => !prev);
+                                } else if (init.relatedCaseId) {
+                                  onOpenCaseById(init.relatedCaseId);
+                                }
+                              }}
+                              aria-label={`${init.name} insignia`}
+                              className={`flex h-12 w-14 shrink-0 items-center justify-center rounded-lg p-1.5 transition-transform duration-300 ${
+                                isSocialMitra && socialMitraRotated
+                                  ? 'scale-105 rotate-6'
+                                  : ''
+                              } ${
+                                init.logoDarkBg ? 'bg-[#08090B]' : 'bg-[#D9D5C9]'
+                              }`}
+                            >
+                              <img
+                                src={init.logoSrc}
+                                alt={init.name}
+                                width={lw}
+                                height={lh}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            </button>
+                          );
+                        })()}
                         <div>
                           <span className="block font-mono text-[10px] tracking-[0.06em] text-[#83B58A] uppercase">
                             {init.status} · {init.period}
@@ -200,7 +211,7 @@ export function LeadershipAndCapabilitiesSection({
       <section
         id="capabilities"
         data-nav-theme="dark"
-        className="bg-armor-grid relative overflow-x-clip border-t border-[#426B50]/35 bg-[#08090B] py-20 text-[#E8E5DC] sm:py-24"
+        className="bg-armor-grid cv-defer relative overflow-x-clip border-t border-[#426B50]/35 bg-[#08090B] py-20 text-[#E8E5DC] sm:py-24"
       >
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10">
           <div className="grid grid-cols-1 items-end gap-6 border-b border-[#292F31] pb-8 lg:grid-cols-12">
@@ -219,11 +230,11 @@ export function LeadershipAndCapabilitiesSection({
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#A6AAA8] lg:col-span-5 lg:justify-end">
               <span>Production</span>
-              <span className="text-[#8E2028]">/</span>
+              <span className="text-[#D4646D]">/</span>
               <span>Design</span>
-              <span className="text-[#8E2028]">/</span>
+              <span className="text-[#D4646D]">/</span>
               <span>Strategy</span>
-              <span className="text-[#8E2028]">/</span>
+              <span className="text-[#D4646D]">/</span>
               <span>Web</span>
             </div>
           </div>
@@ -242,7 +253,7 @@ export function LeadershipAndCapabilitiesSection({
                     onClick={() => handleSelectCapability(cap.id)}
                     aria-pressed={isActive}
                     className={`group flex w-full items-center justify-between gap-4 py-5 text-left transition duration-200 ${
-                      isActive ? 'opacity-100' : 'opacity-65 hover:opacity-100'
+                      isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'
                     }`}
                   >
                     <div className="min-w-0">
@@ -289,7 +300,7 @@ export function LeadershipAndCapabilitiesSection({
                 className="h-64 w-full cursor-grab active:cursor-grabbing"
                 title="Drag or tap to turn Geometric Doom Logo"
               >
-                <Doom3DScene
+                <LazyDoom3D
                   variant="logo-relic"
                   interactiveSpinTick={capSpinTick}
                   targetYaw={(activeCapIdx - 1.5) * 0.25}
